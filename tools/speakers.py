@@ -9,7 +9,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 LI = 'https://www.linkedin.com/in/'
 # slug, name, title, company, linkedin handle (None = not verified yet), tag (e.g. 'Keynote', 'Host')
 S = [
- ('victor-kuarsingh','Victor Kuarsingh','Former MVP, Capital One','Former Capital One / OCI','victorkuarsingh','Keynote'),
+ ('victor-kuarsingh','Victor Kuarsingh','Executive Vice President','TensorWave','victorkuarsingh','Keynote'),
  ('murali-gandluru','Murali Gandluru','SVP, Data Center Networking','Cisco','muraligandluru',None),
  ('kiran-kamity','Kiran Kamity','VP Product, Data Center Networking','Cisco','kirankamity',None),
  ('aravind-srikumar','Aravind Srikumar','SVP of Product & Marketing','Upscale','aravind-srikumar-a6227019',None),
