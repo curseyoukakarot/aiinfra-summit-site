@@ -46,7 +46,7 @@ S = [
  ('animesh-singh','Animesh Singh','Sr. Director, AI Platform & Infrastructure','LinkedIn','animeshsingh1',None),
  ('chris-mladenov','Chris Mladenov','Head of Platform Engineering','Fal','christianmladenov',None),
  ('tanuj-mohan','Tanuj Mohan','Co-Founder & CBO','AI Fabrik','tanujmohan',None),
- ('christian-koch','Christian Koch','Research','OpenAI','christianjkoch',None),
+ ('christian-koch','Christian Koch','Analyst','OpenAI','christianjkoch',None),
  ('raja-koduri','Raja Koduri','CEO','OXMIQ','raja-koduri-3a51611',None),
  ('don-barnetson','Don Barnetson','Sr. VP and Head of Product','Credo','donbarnetson',None),
  ('dan-zheng','Dan Zheng','Founding Team & CBO','Clockwork.ai','danzheng',None),
