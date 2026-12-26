@@ -6,9 +6,14 @@
 
 /* ── THEME: the only block to change per event ── */
 :root {
-  --ev-accent:   #5DFF4E;   /* AI INFRA green */
-  --ev-accent-2: #0CA34E;   /* AI INFRA deep green (gradient end) */
-  --ev-on-accent: #000000;  /* text on accent fills (buttons, logo cube) */
+  /* AIS7 palette, sampled from the 2027 sponsorship prospectus */
+  --ev-accent:   #EE007A;   /* magenta: cover artwork, small text on black */
+  --ev-accent-2: #E20074;   /* magenta: headlines, closing band */
+  --ev-accent-hi: #FF1B90;  /* lit side of the logo cube, button hover */
+  --ev-on-accent: #0A0A0A;  /* text on accent fills (buttons, logo cube) */
+  --ev-light: #E9E9E9;      /* light sections (.ev-light) */
+  --ev-light-panel: #F4F4F4;
+  --ev-light-text-accent: #C80066; /* same magenta, darkened so small text reads on grey */
   --ev-grad: linear-gradient(100deg, var(--ev-accent) 0%, var(--ev-accent-2) 100%);
   --ev-font: "Geist", "Helvetica Neue", Arial, sans-serif;
   --ev-mono: "Geist Mono", ui-monospace, monospace;
@@ -29,6 +34,12 @@
 
 /* map the shared IgniteGTM design system onto the event theme */
 :root {
+  --black: #000000;
+  --ink: #0A0A0A;
+  --panel: #0E0E0E;
+  --line: rgba(255, 255, 255, 0.16);
+  --grey: #A8A8A8;
+  --grey-dim: #8A8A8A;
   --yellow: var(--ev-accent);
   --amber: var(--ev-accent-2);
   --ember: var(--ev-accent-2);
@@ -38,13 +49,47 @@
   --font-mono: var(--ev-mono);
 }
 .btn--solid { color: var(--ev-on-accent); }
+.btn.btn--solid::before { background: var(--ev-accent-hi); }
 ::selection { color: var(--ev-on-accent); }
 .cursor-ring { border-color: color-mix(in srgb, var(--ev-accent) 50%, transparent); }
-.cta-band {
-  background:
-    radial-gradient(70% 130% at 50% 135%, color-mix(in srgb, var(--ev-accent) 16%, transparent), transparent 70%),
-    var(--ink);
+
+/* solid enough to stay black over the light sections */
+.nav.is-scrolled { background: rgba(0, 0, 0, 0.94); }
+
+/* ── light sections: the prospectus's grey pages. Re-point the tokens and every
+   component inside follows. ── */
+.ev-light {
+  --black: var(--ev-light);
+  --ink: var(--ev-light);
+  --panel: var(--ev-light-panel);
+  --line: rgba(10, 10, 10, 0.2);
+  --white: #0A0A0A;
+  --grey: #333333;
+  --grey-dim: #5A5A5A;
+  --ev-accent: var(--ev-light-text-accent);
+  --ev-grad: linear-gradient(var(--ev-accent-2), var(--ev-accent-2));
+  --yellow: var(--ev-accent);
+  --red: var(--ev-accent-2);
+  --grad-bolt: var(--ev-grad);
+  background: var(--black); color: var(--white);
 }
+.ev-light .detail-row__num { color: rgba(10, 10, 10, 0.45); }
+
+/* ── closing band: the prospectus's solid magenta back page ── */
+.cta-band {
+  --black: #FFFFFF;         /* text on filled buttons */
+  --white: #0A0A0A;
+  --grey: #000000;
+  --yellow: #0A0A0A;
+  --red: #FFFFFF;
+  --ev-accent: #0A0A0A;
+  --ev-on-accent: #FFFFFF;
+  --ev-accent-hi: #000000;
+  --grad-bolt: linear-gradient(#FFFFFF, #FFFFFF);
+  background: var(--ev-accent-2); color: var(--white); border-top: 0;
+}
+.cta-band .btn--ghost { border-color: rgba(10, 10, 10, 0.6); }
+.cta-band .cta-band__sub { font-weight: 450; }
 
 h1, h2, h3, h4, h5, h6,
 .page-hero__title, .h-display, .detail-row__title, .cta-band__title {
@@ -71,6 +116,10 @@ h1, h2, h3, h4, h5, h6,
 .ev-cube__face--back   { transform: rotateY(180deg) translateZ(calc(var(--s) / 2)); }
 .ev-cube__face--right  { transform: rotateY(90deg) translateZ(calc(var(--s) / 2)); }
 .ev-cube__face--left   { transform: rotateY(-90deg) translateZ(calc(var(--s) / 2)); }
+/* three shades, as the cube is lit in the prospectus */
+.ev-cube__face--front, .ev-cube__face--back { background: var(--ev-accent-2); }
+.ev-cube__face--right, .ev-cube__face--left { background: var(--ev-accent-hi); }
+.ev-cube__date { font: 800 24px/1 var(--ev-font); letter-spacing: -0.02em; fill: currentColor; text-anchor: middle; }
 .ev-cube__face--top    { transform: rotateX(90deg) translateZ(calc(var(--s) / 2)); }
 .ev-cube__face--bottom { transform: rotateX(-90deg) translateZ(calc(var(--s) / 2)); }
 @keyframes evTurn {
@@ -108,6 +157,21 @@ h1, h2, h3, h4, h5, h6,
 .ev-card h3 { font-size: 1.05rem; text-transform: uppercase; line-height: 1.15; margin-bottom: 0.6rem; }
 .ev-card p { color: var(--grey); font-weight: 350; font-size: 0.92rem; line-height: 1.5; }
 
+/* ── which edition a block belongs to: sits above last summit's speakers,
+   agenda and logos so nobody reads them as the next lineup ── */
+.ev-edition {
+  display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem;
+  margin-bottom: 2.4rem; padding: 1rem 1.2rem;
+  border: 1px solid var(--ev-accent); border-radius: 4px;
+  background: color-mix(in srgb, var(--ev-accent) 12%, transparent);
+}
+.ev-edition__date {
+  flex: none; padding: 0.5em 0.8em; border-radius: 2px;
+  background: var(--ev-accent); color: var(--ev-on-accent);
+  font-size: 0.7rem; font-weight: 700; line-height: 1.2;
+}
+.ev-edition__note { flex: 1 1 22rem; color: var(--white); font-size: 1rem; line-height: 1.45; }
+
 /* ── speakers ── */
 .ev-cos {
   padding: 1.8rem 0 2rem; margin-bottom: 2.4rem;
@@ -117,7 +181,7 @@ h1, h2, h3, h4, h5, h6,
 .ev-cos__logos { --per: 7; list-style: none; display: flex; flex-wrap: wrap; justify-content: center; column-gap: 1.5rem; }
 .ev-cos__logos li { flex: 0 0 calc((100% - (var(--per) - 1) * 1.5rem) / var(--per)); height: 76px; display: flex; align-items: center; justify-content: center; }
 /* a company with no logo file, set in its own brand font (see the font link in <head>) */
-.ev-cos__word { font-size: var(--fs, 24px); line-height: 1; color: var(--ev-accent); white-space: nowrap; }
+.ev-cos__word { font-size: var(--fs, 24px); line-height: 1; color: var(--white); white-space: nowrap; }
 /* --h = each logo's optically balanced height: wide wordmarks sit shorter,
    compact marks taller, so every logo reads the same size */
 .ev-cos__logos img, .ev-sponsors img, .ev-media img { height: var(--h); width: auto; max-width: 100%; object-fit: contain; }
@@ -148,7 +212,7 @@ a.ev-speaker:hover .ev-speaker__avatar img { filter: none; }
 .ev-speaker__body { display: flex; flex-direction: column; gap: 0.2rem; min-width: 0; }
 .ev-speaker__co { font-size: 0.6rem; color: var(--ev-accent); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0.15rem 0.6rem; padding-right: 1.1rem; }
 .ev-speaker__co > span:first-child { flex: 0 0 auto; max-width: 100%; }
-.ev-speaker__tag { color: var(--ev-accent-2); }
+.ev-speaker__tag { color: var(--white); }
 .ev-speaker__name { font-size: 1.08rem; text-transform: uppercase; line-height: 1.15; margin-top: 0.15rem; }
 .ev-speaker__title { font-size: 0.84rem; color: var(--grey); font-weight: 350; line-height: 1.4; }
 .ev-speaker__in {
@@ -201,10 +265,8 @@ a.ev-speaker:hover .ev-speaker__in { color: var(--ev-accent); }
 .ev-agenda__row--break .ev-agenda__title { color: var(--grey); }
 
 /* this summit's talks: no clock times, so the date column goes and speakers sit right */
-.ev-lineup { margin-top: 3rem; }
-.ev-lineup__date { font-size: 0.72rem; color: var(--ev-accent); }
-.ev-lineup__title { margin-top: 0.6rem; font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; font-weight: var(--ev-head-weight); }
-.ev-lineup__note { margin-top: 0.6rem; font-size: 0.95rem; color: var(--grey); font-weight: 350; }
+.ev-lineup { margin: 3rem 0 4rem; }
+.ev-lineup__title { font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; font-weight: var(--ev-head-weight); }
 .ev-lineup__track { margin-top: 2.4rem; font-size: 0.72rem; font-weight: 400; color: var(--white); }
 .ev-agenda--talks { margin-top: 0.9rem; max-width: none; }
 .ev-agenda--talks .ev-agenda__row { grid-template-columns: 5.8rem minmax(0, 1fr) 16rem; }

@@ -1,6 +1,8 @@
-# AI INFRA SUMMIT 6 — December 9, 2026
+# AI INFRA SUMMIT 7 — May 27–28, 2027
 
-Landing page for AI Infra Summit 6 · The Midway, San Francisco · 9 AM → 5 PM.
+Landing page for AI Infra Summit 7 · Santa Clara Marriott, Santa Clara, CA.
+The speakers, agenda and logos on it are from AI Infra Summit 6 (December 9, 2026) and are
+labelled that way (`.ev-edition` banner + section headings) until the AIS7 lineup is ready.
 Produced by IgniteGTM. Static HTML/CSS/JS — no build step, no framework.
 
 Live at **https://www.aiinfra.live** (GitHub Pages, `main` branch root; custom domain via `CNAME`).
@@ -31,7 +33,7 @@ python3 -m http.server 8765
 | `lab/cube-lab.html` | Standalone tuning tool for the cube |
 | `tools/speakers.py` | Regenerates the speaker cards from one list (run after editing speakers or adding headshots) |
 | `assets/speakers/` | Speaker headshots, `<slug>.jpg`, square 400×400 |
-| `assets/logos/sponsors/`, `assets/logos/media/` | Logos trimmed to their ink bounds (SVG), in the event accent color |
+| `assets/logos/sponsors/`, `assets/logos/media/` | Logos trimmed to their ink bounds, in white |
 | `assets/events/` | Event photography (hero poster, memories) |
 | `fonts/` | Geist + Geist Mono variable fonts |
 | `documents/Agenda.pdf` | Agenda PDF linked from the page |
@@ -45,7 +47,8 @@ Media Partners → 06 Memories (+ testimonial/photo wall) → 07 Venue → closi
 
 1. **Theme** — edit only the THEME block at the top of `css/event.css`: `--ev-accent`,
    `--ev-accent-2` (gradient end), `--ev-on-accent`, fonts, `--ev-head-weight`,
-   `--ev-head-style` (Neocloud uses `italic` / `900`). The shared design system's
+   `--ev-head-style` (Neocloud uses `italic` / `900`). Add `ev-light` to a section for the
+   light grey version; the closing band sets its own colors in `.cta-band`. The shared design system's
    tokens (`--yellow`, `--grad-bolt`, …) are remapped from it, so buttons, eyebrows,
    stats, focus rings, and the scroll bar all follow.
 2. **Copy** — hero, section headings, and facts in `index.html`. Section comments
