@@ -1,4 +1,4 @@
-/* AIS6 exploding cube — live replacement for videos/cube-fig-black-v4.*
+/* AIS7 exploding cube — live replacement for videos/cube-fig-black-v4.*
    Renders on a transparent canvas so the section background shows through.
    Edit the CONFIG block to change dates, text, or colors. */
 (function () {
@@ -10,9 +10,9 @@
   // ---------------- CONFIG ----------------
   var CFG = {
     a1: 'AI', a2: 'INFRA',      // title face
-    b1: 'Dec 09/', b2: '2026',  // date face
-    accent: '#5DFF4E',          // text + fracture faces
-    cube: '#000000',            // cube body
+    b1: 'May 27-28/', b2: '2027',  // date face
+    accent: '#FFFFFF',          // text + fracture faces (white: the band behind is magenta)
+    cube: '#0A0A0A',            // cube body
     loop: 10,                   // seconds per loop
     turns: 1,                   // full rotations per loop
     density: 6,                 // fracture cuts per axis
