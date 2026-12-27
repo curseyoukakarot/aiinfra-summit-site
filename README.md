@@ -37,7 +37,7 @@ python3 -m http.server 8765
 | `assets/video/` | AIS6 recap: `ais6-recap-1080.mp4` (desktop), `ais6-recap-720.mp4` (phones), poster |
 | `assets/events/` | Event photography (hero poster, memories) |
 | `fonts/` | Geist + Geist Mono variable fonts |
-| `documents/Agenda.pdf` | Agenda PDF linked from the page |
+| `documents/Agenda.pdf` | Past agenda PDF (no longer linked from the page) |
 
 ## Page flow (same order as Neocloud Summit)
 
