@@ -2,7 +2,7 @@
 
 Landing page for AI Infra Summit 7 · Santa Clara Marriott, Santa Clara, CA.
 The speakers, agenda and logos on it are from AI Infra Summit 6 (December 9, 2026) and are
-labelled that way (`.ev-edition` banner + section headings) until the AIS7 lineup is ready.
+labelled that way in the section headings until the AIS7 lineup is ready.
 Produced by IgniteGTM. Static HTML/CSS/JS — no build step, no framework.
 
 Live at **https://www.aiinfra.live** (GitHub Pages, `main` branch root; custom domain via `CNAME`).
