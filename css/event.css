@@ -314,6 +314,17 @@ a.ev-speaker:hover .ev-speaker__in { color: var(--ev-accent); }
 .ev-yt__close { position: absolute; top: 1.2rem; right: var(--pad); font-size: 0.7rem; color: var(--white); }
 .ev-yt__close:hover { color: var(--ev-accent); }
 
+/* ── memories: self-hosted recap video, sized to fit the screen under the nav ── */
+.ev-recap { width: 100%; max-width: max(320px, calc((100svh - 140px) * 16 / 9)); margin: 0 auto 2.8rem; }
+.ev-recap video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; object-fit: cover; }
+.ev-recap__play {
+  position: absolute; inset: 0; width: 100%; display: flex; align-items: flex-end; justify-content: flex-start;
+  padding: clamp(1rem, 2.5vw, 2rem);
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 45%);
+}
+.ev-recap__play[hidden] { display: none; }
+.ev-recap__play .btn { font-size: clamp(0.7rem, 1.6vw, 0.95rem); }
+
 /* ── venue: optional photo on the right, fading in from the left ── */
 .ev-venue { position: relative; overflow: hidden; }
 .ev-venue:has(.ev-venue__media) > :not(.ev-venue__media) { position: relative; z-index: 1; max-width: min(44%, 620px); }
