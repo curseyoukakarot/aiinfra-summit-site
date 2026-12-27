@@ -28,7 +28,7 @@ python3 -m http.server 8765
 | `css/pages.css` | Shared sub-page components (page hero, detail rows, CTA band, photo sections) |
 | `css/event.css` | **Event layer**: the THEME block (colors, fonts, heading style) + event components (`ev-*`) |
 | `js/page.js` | Shared behaviors — reveals, nav, scroll progress, cursor, in-view video (needs GSAP + ScrollTrigger from CDN) |
-| `js/event.js` | Event extras — lazy-loads the 3D cube, click-to-play YouTube, recap video play button |
+| `js/event.js` | Event extras — lazy-loads the 3D cube, the video popup (YouTube and self-hosted) |
 | `js/cube-fig.js` + `js/three.min.js` | The live exploding cube in the closing band (edit its CONFIG block for dates/colors) |
 | `lab/cube-lab.html` | Standalone tuning tool for the cube |
 | `tools/speakers.py` | Regenerates the speaker cards from one list (run after editing speakers or adding headshots) |
@@ -41,7 +41,7 @@ python3 -m http.server 8765
 
 ## Page flow (same order as Neocloud Summit)
 
-Hero → AIS6 recap video → 01 Why Attend → 02 Speakers → 03 Key Themes → 04 Programming → 05 Partners →
+Hero (+ AIS6 recap popup) → 01 Why Attend → 02 Speakers → 03 Key Themes → 04 Programming → 05 Partners →
 Media Partners → 06 Memories (+ testimonial/photo wall) → 07 Venue → closing CTA band → footer.
 
 ## Making the next flagship event from this template

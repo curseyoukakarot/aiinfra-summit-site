@@ -20,56 +20,70 @@ if (cubeCanvas && "IntersectionObserver" in window) {
   io.observe(cubeCanvas);
 }
 
-/* ─────────────── click-to-play YouTube: no YouTube requests until opened ─────────────── */
+/* ─────────────── video popup: nothing is requested until a button is clicked ───────────────
+   data-yt="<YouTube id>"                       YouTube embed
+   data-video="<file>" data-video-sm="<file>"   self-hosted; -sm is used on phones */
 
-const ytButtons = document.querySelectorAll("[data-yt]");
-if (ytButtons.length) {
+const videoButtons = document.querySelectorAll("[data-yt], [data-video]");
+if (videoButtons.length) {
   const box = document.createElement("div");
-  box.className = "ev-yt";
+  box.className = "ev-modal";
   box.setAttribute("role", "dialog");
   box.setAttribute("aria-modal", "true");
-  box.setAttribute("aria-label", "Video");
-  box.innerHTML = '<button class="ev-yt__close mono" type="button">[ Close ]</button><div class="ev-yt__frame"></div>';
+  box.innerHTML = '<button class="ev-modal__close mono" type="button">[ Close ]</button><div class="ev-modal__frame"></div>';
   document.body.appendChild(box);
-  const frame = box.querySelector(".ev-yt__frame");
-  const closeBtn = box.querySelector(".ev-yt__close");
+  const frame = box.querySelector(".ev-modal__frame");
+  const closeBtn = box.querySelector(".ev-modal__close");
   let opener = null;
+  let behind = [];       // page content switched off while the popup is up
+  let pausedLoops = [];  // background videos to resume on close
 
-  const close = () => {
-    box.classList.remove("is-open");
-    frame.innerHTML = "";
-    if (opener) opener.focus();
+  const youtube = ({ yt, ytTitle }) => {
+    const el = document.createElement("iframe");
+    el.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(yt)}?autoplay=1&rel=0&playsinline=1`;
+    el.title = ytTitle || "Video";
+    el.allow = "autoplay; encrypted-media; picture-in-picture; fullscreen";
+    el.allowFullscreen = true;
+    return el;
   };
-  ytButtons.forEach((btn) => btn.addEventListener("click", () => {
+  const selfHosted = ({ video, videoSm, videoPoster, videoTitle }) => {
+    const el = document.createElement("video");
+    el.controls = true;
+    el.playsInline = true;
+    if (videoPoster) el.poster = videoPoster;
+    el.setAttribute("aria-label", videoTitle || "Video");
+    el.src = videoSm && window.matchMedia("(max-width: 820px)").matches ? videoSm : video;
+    return el;
+  };
+
+  const open = (btn) => {
     opener = btn;
-    frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(btn.dataset.yt)}?autoplay=1&rel=0&playsinline=1"
-      title="${btn.dataset.ytTitle || "Video"}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+    const data = btn.dataset;
+    const media = data.yt ? youtube(data) : selfHosted(data);
+    box.setAttribute("aria-label", data.ytTitle || data.videoTitle || "Video");
+    frame.replaceChildren(media);
+    pausedLoops = [...document.querySelectorAll("video[data-inview-play]")].filter((v) => !v.paused);
+    pausedLoops.forEach((v) => v.pause());
+    behind = [...document.body.children].filter((el) => el !== box && !el.inert);
+    behind.forEach((el) => { el.inert = true; });
+    document.body.style.overflow = "hidden";
     box.classList.add("is-open");
     closeBtn.focus();
-  }));
+    if (media.play) media.play().catch(() => {}); // blocked autoplay: the controls are there
+  };
+  const close = () => {
+    const video = frame.querySelector("video");
+    if (video) { video.pause(); video.removeAttribute("src"); video.load(); } // stop the download too
+    frame.replaceChildren();
+    box.classList.remove("is-open");
+    document.body.style.overflow = "";
+    behind.forEach((el) => { el.inert = false; });
+    pausedLoops.forEach((v) => v.play().catch(() => {}));
+    if (opener) opener.focus({ preventScroll: true });
+  };
+
+  videoButtons.forEach((btn) => btn.addEventListener("click", () => open(btn)));
   closeBtn.addEventListener("click", close);
   box.addEventListener("click", (e) => { if (e.target === box) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && box.classList.contains("is-open")) close(); });
 }
-
-/* ─────────────── recap video: poster + play button, native controls once playing ─────────────── */
-
-document.querySelectorAll(".ev-recap").forEach((fig) => {
-  const video = fig.querySelector("video");
-  const play = fig.querySelector(".ev-recap__play");
-  const showPoster = () => { video.controls = false; play.hidden = false; };
-
-  play.addEventListener("click", () => {
-    play.hidden = true;
-    video.controls = true;
-    video.play().catch(() => {});
-    video.focus();
-  });
-  video.addEventListener("ended", () => {
-    if (document.fullscreenElement) return;
-    video.load(); // back to the poster
-    showPoster();
-  });
-  ytButtons.forEach((btn) => btn.addEventListener("click", () => video.pause()));
-  showPoster();
-});

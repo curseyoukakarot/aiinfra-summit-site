@@ -305,25 +305,28 @@ a.ev-speaker:hover .ev-speaker__in { color: var(--ev-accent); }
 .ev-quote figcaption b { color: var(--white); font-weight: 600; }
 .ev-quote figcaption span { color: var(--grey-dim); }
 
-/* click-to-play YouTube (loads nothing until opened) */
-.ev-yt { position: fixed; inset: 0; z-index: 9600; display: none; place-items: center; background: rgba(0, 0, 0, 0.88); padding: var(--pad); }
-.ev-yt.is-open { display: grid; }
-.ev-yt__frame { width: min(1100px, 100%); aspect-ratio: 16 / 9; background: #000; }
-.ev-yt__frame iframe { width: 100%; height: 100%; border: 0; display: block; }
-.ev-yt__close { position: absolute; top: 1.2rem; right: var(--pad); font-size: 0.7rem; color: var(--white); }
-.ev-yt__close:hover { color: var(--ev-accent); }
-
-/* ── recap band under the hero: self-hosted video, sized to fit the screen under the nav ── */
-.ev-recap-band { padding: clamp(1.5rem, 4vw, 3.5rem) var(--pad); }
-.ev-recap { position: relative; width: 100%; max-width: max(320px, calc((100svh - 140px) * 16 / 9)); margin: 0 auto; }
-.ev-recap video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; object-fit: cover; }
-.ev-recap__play {
-  position: absolute; inset: 0; width: 100%; display: flex; align-items: flex-end; justify-content: flex-start;
-  padding: clamp(1rem, 2.5vw, 2rem);
-  background: linear-gradient(to top, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0) 45%);
+/* ── video popup: YouTube or self-hosted (loads nothing until opened) ── */
+.ev-modal {
+  position: fixed; inset: 0; z-index: 9600; display: grid; place-items: center; padding: var(--pad);
+  background: rgba(0, 0, 0, 0.9);
+  opacity: 0; visibility: hidden; transition: opacity 0.25s ease, visibility 0s 0.25s;
 }
-.ev-recap__play[hidden] { display: none; }
-.ev-recap__play .btn { font-size: clamp(0.7rem, 1.6vw, 0.95rem); }
+.ev-modal.is-open { opacity: 1; visibility: visible; transition: opacity 0.25s ease; }
+.ev-modal__frame {
+  width: min(1280px, 100%, calc((100svh - 9rem) * 16 / 9)); aspect-ratio: 16 / 9; background: #000;
+  transform: scale(0.96); transition: transform 0.3s ease;
+}
+.ev-modal.is-open .ev-modal__frame { transform: none; }
+.ev-modal__frame iframe, .ev-modal__frame video { width: 100%; height: 100%; border: 0; display: block; }
+.ev-modal__close { position: absolute; top: 0.6rem; right: calc(var(--pad) - 0.8rem); padding: 0.8rem; font-size: 0.75rem; color: var(--white); }
+.ev-modal__close:hover { color: var(--ev-accent); }
+@media (prefers-reduced-motion: reduce) { .ev-modal, .ev-modal.is-open, .ev-modal__frame { transition: none; } }
+
+/* hero "watch" button: play triangle in the accent color */
+.ev-watch__icon {
+  display: inline-block; width: 0.72em; height: 0.84em; margin-right: 0.7em; vertical-align: -0.04em;
+  background: var(--ev-accent); clip-path: polygon(0 0, 100% 50%, 0 100%);
+}
 
 /* ── venue: optional photo on the right, fading in from the left ── */
 .ev-venue { position: relative; overflow: hidden; }
