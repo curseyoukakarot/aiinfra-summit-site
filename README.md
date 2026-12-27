@@ -28,12 +28,13 @@ python3 -m http.server 8765
 | `css/pages.css` | Shared sub-page components (page hero, detail rows, CTA band, photo sections) |
 | `css/event.css` | **Event layer**: the THEME block (colors, fonts, heading style) + event components (`ev-*`) |
 | `js/page.js` | Shared behaviors — reveals, nav, scroll progress, cursor, in-view video (needs GSAP + ScrollTrigger from CDN) |
-| `js/event.js` | Event extras — lazy-loads the 3D cube, click-to-play YouTube |
+| `js/event.js` | Event extras — lazy-loads the 3D cube, click-to-play YouTube, recap video play button |
 | `js/cube-fig.js` + `js/three.min.js` | The live exploding cube in the closing band (edit its CONFIG block for dates/colors) |
 | `lab/cube-lab.html` | Standalone tuning tool for the cube |
 | `tools/speakers.py` | Regenerates the speaker cards from one list (run after editing speakers or adding headshots) |
 | `assets/speakers/` | Speaker headshots, `<slug>.jpg`, square 400×400 |
 | `assets/logos/sponsors/`, `assets/logos/media/` | Logos trimmed to their ink bounds, in white |
+| `assets/video/` | AIS6 recap: `ais6-recap-1080.mp4` (desktop), `ais6-recap-720.mp4` (phones), poster |
 | `assets/events/` | Event photography (hero poster, memories) |
 | `fonts/` | Geist + Geist Mono variable fonts |
 | `documents/Agenda.pdf` | Agenda PDF linked from the page |
@@ -69,5 +70,6 @@ Google Tag Manager `GTM-KXLTXKCH`, RB2B `961Y0HDDVPNG`, LinkedIn Insight `992716
 
 - GSAP 3.12.5 (jsDelivr) for reveals and nav state.
 - Hero video streams from Supabase (`studio-reel-web.mp4`, 96 MB — too big for git).
+- The AIS6 recap video is self-hosted in `assets/video/` and downloads only on play.
 - The highlights reel is a `youtube-nocookie.com` embed, loaded only when the visitor clicks play.
 - Three.js is local and is fetched only when the closing band nears the viewport.

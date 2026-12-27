@@ -51,3 +51,25 @@ if (ytButtons.length) {
   box.addEventListener("click", (e) => { if (e.target === box) close(); });
   document.addEventListener("keydown", (e) => { if (e.key === "Escape" && box.classList.contains("is-open")) close(); });
 }
+
+/* ─────────────── recap video: poster + play button, native controls once playing ─────────────── */
+
+document.querySelectorAll(".ev-recap").forEach((fig) => {
+  const video = fig.querySelector("video");
+  const play = fig.querySelector(".ev-recap__play");
+  const showPoster = () => { video.controls = false; play.hidden = false; };
+
+  play.addEventListener("click", () => {
+    play.hidden = true;
+    video.controls = true;
+    video.play().catch(() => {});
+    video.focus();
+  });
+  video.addEventListener("ended", () => {
+    if (document.fullscreenElement) return;
+    video.load(); // back to the poster
+    showPoster();
+  });
+  ytButtons.forEach((btn) => btn.addEventListener("click", () => video.pause()));
+  showPoster();
+});
