@@ -41,7 +41,7 @@ python3 -m http.server 8765
 
 ## Page flow (same order as Neocloud Summit)
 
-Hero → 01 Why Attend → 02 Speakers → 03 Key Themes → 04 Programming → 05 Partners →
+Hero → AIS6 recap video → 01 Why Attend → 02 Speakers → 03 Key Themes → 04 Programming → 05 Partners →
 Media Partners → 06 Memories (+ testimonial/photo wall) → 07 Venue → closing CTA band → footer.
 
 ## Making the next flagship event from this template

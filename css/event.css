@@ -251,7 +251,6 @@ a.ev-speaker:hover .ev-speaker__in { color: var(--ev-accent); }
 
 /* this summit's talks: no clock times, so the date column goes and speakers sit right */
 .ev-lineup { margin: 3rem 0 4rem; }
-.ev-lineup__title { font-size: clamp(1.5rem, 3vw, 2.2rem); line-height: 1.1; font-weight: var(--ev-head-weight); }
 .ev-lineup__track { margin-top: 2.4rem; font-size: 0.72rem; font-weight: 400; color: var(--white); }
 .ev-agenda--talks { margin-top: 0.9rem; max-width: none; }
 .ev-agenda--talks .ev-agenda__row { grid-template-columns: 5.8rem minmax(0, 1fr) 16rem; }
@@ -314,8 +313,9 @@ a.ev-speaker:hover .ev-speaker__in { color: var(--ev-accent); }
 .ev-yt__close { position: absolute; top: 1.2rem; right: var(--pad); font-size: 0.7rem; color: var(--white); }
 .ev-yt__close:hover { color: var(--ev-accent); }
 
-/* ── memories: self-hosted recap video, sized to fit the screen under the nav ── */
-.ev-recap { width: 100%; max-width: max(320px, calc((100svh - 140px) * 16 / 9)); margin: 0 auto 2.8rem; }
+/* ── recap band under the hero: self-hosted video, sized to fit the screen under the nav ── */
+.ev-recap-band { padding: clamp(1.5rem, 4vw, 3.5rem) var(--pad); }
+.ev-recap { position: relative; width: 100%; max-width: max(320px, calc((100svh - 140px) * 16 / 9)); margin: 0 auto; }
 .ev-recap video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: #000; object-fit: cover; }
 .ev-recap__play {
   position: absolute; inset: 0; width: 100%; display: flex; align-items: flex-end; justify-content: flex-start;
