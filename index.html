@@ -63,7 +63,7 @@
   <link rel="stylesheet" href="css/style.css" />
   <link rel="stylesheet" href="css/pages.css" />
   <!-- bump ?v= when event.css changes so cached copies can't pair new HTML with old CSS -->
-  <link rel="stylesheet" href="css/event.css?v=2026-12-26c" />
+  <link rel="stylesheet" href="css/event.css?v=2026-12-26d" />
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -178,6 +178,19 @@
         <a href="https://696b0ab0m62.typeform.com/to/xI0EPzOw" target="_blank" rel="noopener" class="btn btn--ghost btn--lg" data-magnetic><span>Be A Speaker</span></a>
       </div>
       <div class="page-hero__ghost" aria-hidden="true">INFRA</div>
+    </section>
+
+    <!-- ══════════ AIS6 RECAP VIDEO ══════════ -->
+    <section class="ev-recap-band" id="recap" aria-label="AI Infra Summit 6 recap">
+      <!-- AIS6 recap, self-hosted: nothing downloads until play. Phones get the 720p file.
+           js/event.js swaps the native controls for the play button until the first click. -->
+      <figure class="ev-recap" data-reveal>
+        <video controls playsinline preload="none" width="1920" height="1080" poster="assets/video/ais6-recap.avif" aria-label="AI Infra Summit 6 recap video">
+          <source src="assets/video/ais6-recap-720.mp4" type="video/mp4" media="(max-width: 820px)" />
+          <source src="assets/video/ais6-recap-1080.mp4" type="video/mp4" />
+        </video>
+        <button type="button" class="ev-recap__play" aria-label="Play the AI Infra Summit 6 recap video" hidden><span class="btn btn--solid"><span>&#9654;&#xFE0E;&ensp;Watch the AIS6 Recap</span></span></button>
+      </figure>
     </section>
 
     <!-- ══════════ 01 · WHY ATTEND ══════════ -->
@@ -371,136 +384,134 @@
       <h2 class="h-display studio__lede" id="agendaTitle" data-reveal>STORIES THAT EVOLVE<br /><span class="h-grad">WITH THE MARKET</span><span class="dot-red">.</span></h2>
 
       <div class="ev-lineup">
-        <h3 class="ev-lineup__title" data-reveal>December 9 <span class="h-grad">Agenda</span></h3>
-
-        <h4 class="ev-lineup__track mono" data-reveal>[ Dec 9 · Main Stage ]</h4>
+        <h3 class="ev-lineup__track mono" data-reveal>[ Dec 9 · Main Stage ]</h3>
         <div class="ev-agenda ev-agenda--talks">
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type ev-agenda__type--hl mono">Keynote</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">The Bridge AI Infrastructure Must Build</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">The Bridge AI Infrastructure Must Build</h4>
               <p class="ev-agenda__blurb">The challenge is no longer just delivering GPUs, cooling, and network capacity. It is building the bridge from those components to an enterprise product customers can actually buy.</p></div>
             <p class="ev-agenda__who"><span><b>Victor Kuarsingh</b>, TensorWave</span></p>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type ev-agenda__type--hl mono">Keynote</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">Building For The Enterprise Agentic Era</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">Building For The Enterprise Agentic Era</h4>
               <p class="ev-agenda__blurb">Agentic AI is reshaping infrastructure requirements beyond accelerator FLOPs, putting CPU cores, memory bandwidth and capacity, workload isolation, and rack density at center stage. This session explores how AMD EPYC Venice, spanning high-frequency to maximum-core-density configurations, and three AMD Helion rack architectures, direct liquid cooled, air cooled, and hybrid, can be matched to the diverse demands of agentic workloads.</p></div>
             <p class="ev-agenda__who"><span><b>Ravi Singh</b>, AMD</span></p>
           </article>
 
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type ev-agenda__type--hl mono">Keynote</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">Beyond GPUs: Building AI Infrastructure That Delivers</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">Beyond GPUs: Building AI Infrastructure That Delivers</h4>
               <p class="ev-agenda__blurb">Why security, observability, and operations need to work together across the AI stack, why the network is central to that approach, and how these choices can shorten time to first token.</p></div>
             <p class="ev-agenda__who"><span><b>Murali Gandluru</b>, Cisco</span></p>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type mono">Panel</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">Climbing the Curve: Evolving Your Stack from Pilot to Production Scale</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">Climbing the Curve: Evolving Your Stack from Pilot to Production Scale</h4>
               <p class="ev-agenda__blurb">Every enterprise can get an AI pilot to work, but far fewer can keep it working once real users, real agents, and real token bills show up. In this session, enterprise leaders at three different points on the AI curve compare notes on what actually changed as they moved from experimentation to production and scaled: where the first pilot's infrastructure broke, which decisions they'd make sooner if they could go back, and what “agentic AI-ready” turned out to mean in practice. Moderated by WEKA Chief Customer Officer Nic Morales, it's a working conversation on the stack rather than a tour of use cases, and attendees will leave with a clear picture of what has to be true of their data, memory, and compute foundation at each stage of the curve, and how to see the next break coming before it arrives.</p></div>
             <p class="ev-agenda__who"><span><b>Nic Morales</b>, WEKA</span><span><b>Tanuj Mohan</b>, AI Fabrik</span><span><b>Tom Taylor</b>, Gunpowder</span></p>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type ev-agenda__type--hl mono">Keynote</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">AI Economics by Design: The Fabric Behind Every Token</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">AI Economics by Design: The Fabric Behind Every Token</h4>
               <p class="ev-agenda__blurb">Infrastructure choices shape cost per token, performance, and the flexibility to grow. Upscale shares its Token Fabric vision and how an open, unified network architecture can improve the economics of AI.</p></div>
             <p class="ev-agenda__who"><span><b>Aravind Srikumar</b>, Upscale</span></p>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type mono">Panel</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">Time to Token</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">Time to Token</h4>
               <p class="ev-agenda__blurb">Hardware doesn’t produce tokens on its own, and agents don’t run on silicon directly. How fast bare metal becomes usable compute, what’s slowing that pipeline down, and why solving it will define the next phase of AI infrastructure.</p></div>
             <p class="ev-agenda__who"><span>Presented by <b>Supermicro</b></span></p>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type mono">Panel</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">Running the Fabric: What NeoClouds Learned Scaling AI Networks in Production</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">Running the Fabric: What NeoClouds Learned Scaling AI Networks in Production</h4>
               <p class="ev-agenda__blurb">Buying GPUs is the easy part. Keeping them busy is where NeoClouds win or lose, and the network is usually why. This panel skips the vendor pitches and goes straight to operations: congestion and job completion time at scale, isolating tenants on shared GPU fleets, moving from training to inference traffic, optics and power limits at the rack, and the fabric questions every operator should ask before their next buildout.</p></div>
             <p class="ev-agenda__who"><span><b>Dan Zheng</b>, Clockwork.ai</span><span><b>Andy Holland</b>, DriveNets</span><span><b>Drew Pletcher</b>, Lightning AI</span><span><b>Awanish Verma</b>, AMD</span></p>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type ev-agenda__type--hl mono">Keynote</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">Power, Pushback, Politics and Policy</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">Power, Pushback, Politics and Policy</h4>
               <p class="ev-agenda__blurb">The growth of AI has tripled the digital infrastructure industry in just three years to 373GW. We will build more capacity in the next three years than we have in the last 30. This has put significant pressure on supply chains, power utilities, local governments and the communities in which these GW data centers projects are being built. $250B in data center development projects have been paused or cancelled in the last year from community pushback. City and state wide data center moratoriums and bans have been implemented in over half of the US states with more to come. Data centers are in the mainstream media and politicians on both sides of this aisle have weaponized them for their campaigns. How does our industry drive responsible development in the face of the biggest growth in history? How do we drive informed policy? How do we ensure we are good neighbors in the communities in which we live and work? Join Sarah Welton, Executive Director for the iMasons Social Accord, as she sheds light on this industry crisis and the united effort to address it. Infrastructure Masons is a global, non-profit industry association with 20,000 participants representing over $1.5T in digital infrastructure projects in 130 countries.</p></div>
             <p class="ev-agenda__who"><span><b>Sarah Welton</b>, iMasons</span></p>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type mono">Panel</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">Follow the Money: The State of Capital Markets for AI Infrastructure</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">Follow the Money: The State of Capital Markets for AI Infrastructure</h4>
               <p class="ev-agenda__blurb">Capital, not compute, is becoming the gating factor in AI infrastructure. What is the real state of capital markets for AI infra, and what does it actually take to access them? The conversation will tackle the hard questions head-on: Is it truly "grade-A customers or bust"? Are GPUs long-run cash-flowing assets worth borrowing against, or short-run assets on a 2-6 year depreciation clock? How exposed is the market to circular financing, where chipmakers bankroll their own customers? And as the market tips from training to inference, which financing structures (spot, short-term, SPV, long-term lockup) survive a correction, and which don't?</p></div>
             <p class="ev-agenda__who"><span><b>David Goldman</b>, Celesta Capital</span><span><b>Shesh S</b>, SK Telecom</span><span><b>Jasper Zhang</b>, Hyperbolic</span><span><b>Goncalo Bernardo</b>, Palistar</span></p>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type mono">Panel</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">Built for the Frontier: How NeoClouds Are Gearing Up for the Next Wave of AI Labs</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">Built for the Frontier: How NeoClouds Are Gearing Up for the Next Wave of AI Labs</h4>
               <p class="ev-agenda__blurb">Frontier AI labs are buying compute at a scale and speed the industry has never seen. More and more of that capacity comes from NeoClouds, the GPU clouds built specifically for AI, rather than from traditional hyperscalers. This panel takes the NeoCloud side of that relationship: what it takes to be a credible compute partner to the most demanding customers in AI. Panelists will cover what frontier-scale customers actually prioritize: time to power, cluster reliability, network performance at scale, flexibility as model architectures change, and the commercial structures that make multi-year commitments work for both sides. They'll also look at how NeoClouds are preparing for the next shift, including larger training runs, the move toward inference, and the power and capital constraints that will decide who can deliver.</p></div>
             <p class="ev-agenda__who"><span><b>Christian Koch</b>, OpenAI</span><span><b>Matt Renner</b>, Acasia</span><span><b>Victor Ghadban</b>, Qumulus AI</span><span><b>Ken Chan</b>, Crusoe</span></p>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type mono">Panel</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">The Agent-Ready Data Center: Latency, Power, and the Cost to Serve</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">The Agent-Ready Data Center: Latency, Power, and the Cost to Serve</h4>
               <p class="ev-agenda__blurb">As AI agents move into production, infrastructure teams need to optimize more than peak compute. Repeated model calls, long contexts, and demand for responsive results put pressure on latency, power, and economics across the serving stack. Moderated by Vasanth Mohan of SambaNova, this panel will bring together infrastructure operators to examine how they match workloads to different hardware, what they measure beyond peak tokens per second, and where trade-offs emerge in deployment. The discussion will focus on throughput at a usable latency, tokens per watt, utilization, and cost to serve—and what it takes to scale agent workloads sustainably.</p></div>
             <p class="ev-agenda__who"><span><b>Vasanth Mohan</b>, SambaNova</span><span><b>Raja Koduri</b>, OXMIQ</span><span><b>Emilio Andere</b>, Wafer</span><span><b>Alan Butler</b>, SF Compute</span></p>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type ev-agenda__type--hl mono">Keynote</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">Scaling AI Reliability with Optical Telemetry: Implementing the OCP Optics Reliability Specifications</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">Scaling AI Reliability with Optical Telemetry: Implementing the OCP Optics Reliability Specifications</h4>
               <p class="ev-agenda__blurb">In large AI clusters, link instability can increase time to first token and reduce AI goodput—the useful work a cluster completes over time. The OCP Optics Reliability specifications give the industry a common foundation for addressing link instability: an open, interoperable way for transceivers and hosts to share L1 telemetry, compute a common link-health metric, log link events, and trigger configurable automated responses, with remote messaging between transceivers. Realizing that value requires integrating optical telemetry into the monitoring, analytics, and ticketing systems operators already use, and connecting link health to workload performance. This session walks through reference implementations of the OCP Enhanced Telemetry Optics Product Software Specification and Transparent Remote Transceiver Messaging Specification. We will cover how standardized telemetry and the link-health score map into open standards-based interfaces, open-source observability stacks, and advanced analytics platforms. This includes how Clockwork.io connects fabric and workload telemetry to correlate optical link health with workload performance. We will also show how these insights inform ticketing and automated remediation workflows, sharing lessons learned and integration trade-offs. Attendees will leave with a practical blueprint for adopting the specifications in multi-vendor environments and using optical, fabric, and workload telemetry to reduce link flaps, isolate faults faster, and improve AI goodput at scale.</p></div>
             <p class="ev-agenda__who"><span><b>Don Barnetson</b>, Credo</span><span><b>Dan Zheng</b>, Clockwork.ai</span></p>
           </article>
         </div>
 
-        <h4 class="ev-lineup__track mono" data-reveal>[ Dec 9 · Breakouts ]</h4>
+        <h3 class="ev-lineup__track mono" data-reveal>[ Dec 9 · Breakouts ]</h3>
         <div class="ev-agenda ev-agenda--talks">
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type mono">Breakfast</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">Women in AI Breakfast</h5></div>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">Women in AI Breakfast</h4></div>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type mono">Panel</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">Pilot to Production: Closing the Enterprise AI Chasm</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">Pilot to Production: Closing the Enterprise AI Chasm</h4>
               <p class="ev-agenda__blurb">Every enterprise has an AI pilot. Few have AI in production. The gap between a promising prototype and a deployed, revenue-impacting system is where most initiatives go to die — killed by misaligned executive expectations, wrong-fit use cases, governance bottlenecks, and teams optimizing for demos instead of outcomes. This panel brings together operators who've crossed the chasm. Moderated by Roger, the discussion cuts into the real blockers: top-down vs. bottom-up adoption strategies, why "picking the right project" matters more than picking the right model, how organizational decision-making stalls scale, and what production-grade AI operations actually look like beyond the slide deck. Panelists will also explore what's next — including the rise of autonomous AI agents in B2B environments and what that means for enterprise workflows when AI shifts from tool to teammate.</p></div>
             <p class="ev-agenda__who"><span><b>Roger Chen</b>, USF</span><span><b>Akansha Aggarwal</b>, Uber Freight</span><span><b>Rachel Gabato</b>, Walmart</span></p>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type mono">Panel</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">Agents as Non-Human Identities: Governance &amp; Security</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">Agents as Non-Human Identities: Governance &amp; Security</h4>
               <p class="ev-agenda__blurb">AI agents are signing into SaaS platforms, calling APIs with service accounts, accessing customer data, and executing transactions — all without a human at the keyboard. Traditional identity and access management was built for people. Agents don't have badges, MFA prompts, or HR files, but they need credentials, permissions, and audit trails just the same. This panel explores how security and IT leaders are treating AI agents as a new class of non-human identity: how to authenticate them, scope their access, track what they do, and revoke them when something goes wrong. Panelists will cover the governance frameworks emerging around agentic AI, where current IAM tools fall short, and what happens when an autonomous agent acts outside its intended boundaries.</p></div>
             <p class="ev-agenda__who"><span><b>Poonacha Kongetira</b>, Classie</span><span><b>Shishir Tewari</b>, Procore Technologies</span><span><b>Hira Dangol</b>, GenEye</span><span><b>Matt Sheehan</b>, SpatialNext</span></p>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type mono">Panel</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">Your AI Workloads Changed. Your Inference Stack Should Too</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">Your AI Workloads Changed. Your Inference Stack Should Too</h4>
               <p class="ev-agenda__blurb">Production AI workloads look nothing like they did 18 months ago. Models are larger, multi-modal, and increasingly agentic — but most teams are still running inference on stacks designed for single-model, batch-friendly workloads. The result: ballooning costs, unpredictable latency, and infrastructure that fights the application instead of serving it. This panel digs into how leading teams are rethinking the inference stack end-to-end — from model selection and quantization strategies to hardware matching and serving frameworks — to align infrastructure with the workloads actually running in production. Panelists will share what's working (and what isn't) when it comes to optimizing cost per inference without sacrificing quality, navigating the GPU vs. custom silicon decision, and building serving architectures that flex with rapidly shifting model requirements.</p></div>
             <p class="ev-agenda__who"><span><b>Pranay Pasula</b>, UC Berkeley</span><span><b>Simran Arora</b>, Together AI</span><span><b>Younes Amar</b>, d-Matrix</span></p>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type mono">Panel</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">Automating AI Infrastructure: From Infrastructure as Code to Agentic Operations</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">Automating AI Infrastructure: From Infrastructure as Code to Agentic Operations</h4>
               <p class="ev-agenda__blurb">AI infrastructure is scaling rapidly, but compute alone does not make an AI cloud. Neoclouds and enterprises need to design automation in from day zero, across compute, networking, storage, and operations. This talk presents a full lifecycle blueprint: plan and design infrastructure, deploy and configure it, optimize and upgrade it, then protect, respond, and transform it as workloads evolve. It shows how Terraform, Ansible, and Network as Code provide a repeatable, reviewable foundation, while agentic operations add context aware coordination across systems with governed, observable, verifiable actions. Drawing on Cisco's experience in cloud operations and data center automation, Kiran will examine where deterministic automation fits, where agents add value, how oversight should adapt to risk, and what outcomes teams should measure. Attendees will leave with practical principles for building AI infrastructure that is easier to scale, secure, and operate from the start.</p></div>
             <p class="ev-agenda__who"><span><b>Kiran Kamity</b>, Cisco</span><span><b>Chris Mladenov</b>, Fal</span><span><b>Vikram Rao</b>, Volta</span><span><b>John Mein</b>, Bitdeer</span></p>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type mono">Panel</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">Optimizing AI Training and Inference on AWS Trainium</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">Optimizing AI Training and Inference on AWS Trainium</h4>
               <p class="ev-agenda__blurb">Explore how Zyphra is pushing training and inference performance on AWS Trainium—and what makes Trainium's architecture different and unique for AI workloads. In this moderated discussion, Quentin Anthony, CTO of Zyphra, joins Kamran Khan, Head of Business Development and GTM at Annapurna Labs, AWS, to examine the techniques behind recent performance gains. Combining Zyphra's hands-on optimization experience with AWS's hardware perspective, they'll discuss custom kernels, software design, and practical lessons—including the opportunities, engineering challenges, and tradeoffs involved in achieving faster, more cost-efficient AI training and inference.</p></div>
             <p class="ev-agenda__who"><span><b>Nitin Serro</b>, IgniteGTM</span><span><b>Quentin Anthony</b>, Zyphra</span><span><b>Kamran Khan</b>, AWS</span></p>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type mono">Panel</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">Sovereign &amp; Private AI: Owning the Stack in Regulated Industries</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">Sovereign &amp; Private AI: Owning the Stack in Regulated Industries</h4>
               <p class="ev-agenda__blurb">Regulated enterprises — finance, healthcare, defense, government — can't send sensitive data to a shared cloud endpoint and hope for the best. They need AI that runs inside their walls, on their terms. This panel covers what it takes to own the full AI stack: on-prem or sovereign cloud deployment, data residency, model control, and compliance with frameworks that weren't written for LLMs. Panelists will discuss where private AI infrastructure is today, what's still missing, and how regulated buyers are evaluating build-vs-buy for sovereign AI.</p></div>
             <p class="ev-agenda__who"><span><b>Bob Fabien Zinga</b>, US Navy</span><span><b>Jake Lundberg</b>, Coder</span><span><b>Phoebe Wang</b>, Nuvini</span></p>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type mono">Session</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">The Shift of AI Systems: From Model-Centric Intelligence to Agentic Systems</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">The Shift of AI Systems: From Model-Centric Intelligence to Agentic Systems</h4>
               <p class="ev-agenda__blurb">As AI evolves beyond text generation into multimodal reasoning, tool use, and long-horizon task execution, system-level design is becoming as important as model capability. This presentation explores six major shifts shaping the next generation of AI systems: model orchestration, inference-time compute, infrastructure optimization, context engineering, agentic execution, and trust and economics. We examine how specialized models, dynamic compute allocation, efficient memory management, and persistent context enable AI systems to solve increasingly complex tasks.</p></div>
             <p class="ev-agenda__who"><span><b>Peter Pezaris</b>, Proxon</span><span><b>Wanyu Bian</b>, Apple</span><span><b>Sesh Jalagam</b>, Box</span><span><b>Sandhya Subramani</b>, AWS</span></p>
           </article>
           <article class="ev-agenda__row" data-reveal>
             <span class="ev-agenda__type mono">CXO Panel</span>
-            <div class="ev-agenda__body"><h5 class="ev-agenda__title">Under the Hood: What Enterprise AI Deployment Demands from Infrastructure</h5>
+            <div class="ev-agenda__body"><h4 class="ev-agenda__title">Under the Hood: What Enterprise AI Deployment Demands from Infrastructure</h4>
               <p class="ev-agenda__blurb">A year ago, most enterprise AI talk was about pilots and failure rates, and MIT reported that most projects weren't delivering. That's changing. Enterprises are taking the use cases that work and rolling them out widely. At scale they're hitting new questions about token costs, connectivity, and how agentic architectures drive compute, networking, and storage needs. Meanwhile, NeoClouds are moving up the stack and building cloud services on top of their bare-metal GPU capacity. This panel puts enterprise AI leaders next to infrastructure providers to talk about where the two sides meet, what enterprise buyers need from providers, and how NeoClouds are building for enterprise workloads.</p></div>
             <p class="ev-agenda__who"><span><b>Vimala Veerappan</b>, Cisco</span><span><b>Nic Morales</b>, WEKA</span><span><b>Okhtay Azarmanesh</b>, Snowflake</span><span><b>Rachel Gabato</b>, Walmart</span><span><b>Phoebe Wang</b>, Nuvini</span><span><b>Papi Menon</b>, Outshift by Cisco</span><span><b>Mike Maniscalco</b>, Qumulus AI</span><span><b>Sandy Carter</b>, Equs</span></p>
           </article>
@@ -679,15 +690,6 @@
         <h2 id="memoriesTitle">Previous event <span class="h-grad">recap</span><span class="dot-red">.</span></h2>
         <span class="mono">// 06 - Memories</span>
       </div>
-      <!-- AIS6 recap, self-hosted: nothing downloads until play. Phones get the 720p file.
-           js/event.js swaps the native controls for the play button until the first click. -->
-      <figure class="ev-recap" data-reveal>
-        <video controls playsinline preload="none" width="1920" height="1080" poster="assets/video/ais6-recap.avif" aria-label="AI Infra Summit 6 recap video">
-          <source src="assets/video/ais6-recap-720.mp4" type="video/mp4" media="(max-width: 820px)" />
-          <source src="assets/video/ais6-recap-1080.mp4" type="video/mp4" />
-        </video>
-        <button type="button" class="ev-recap__play" aria-label="Play the AI Infra Summit 6 recap video" hidden><span class="btn btn--solid"><span>&#9654;&#xFE0E;&ensp;Watch the AIS6 Recap</span></span></button>
-      </figure>
       <p class="body-lg" data-reveal>AI INFRA SUMMIT has brought together over <b>1,000 of the top minds</b> shaping the
         future of infrastructure—from breakthrough founders to enterprise builders and hyperscale giants.</p>
       <p class="ev-editorial" data-reveal>Backed by teams from <b>AMD + Supermicro + WEKA + Microsoft + Zscaler + BP + Vultr +
