@@ -157,21 +157,6 @@ h1, h2, h3, h4, h5, h6,
 .ev-card h3 { font-size: 1.05rem; text-transform: uppercase; line-height: 1.15; margin-bottom: 0.6rem; }
 .ev-card p { color: var(--grey); font-weight: 350; font-size: 0.92rem; line-height: 1.5; }
 
-/* ── which edition a block belongs to: sits above last summit's speakers,
-   agenda and logos so nobody reads them as the next lineup ── */
-.ev-edition {
-  display: flex; flex-wrap: wrap; align-items: center; gap: 0.8rem 1.2rem;
-  margin-bottom: 2.4rem; padding: 1rem 1.2rem;
-  border: 1px solid var(--ev-accent); border-radius: 4px;
-  background: color-mix(in srgb, var(--ev-accent) 12%, transparent);
-}
-.ev-edition__date {
-  flex: none; padding: 0.5em 0.8em; border-radius: 2px;
-  background: var(--ev-accent); color: var(--ev-on-accent);
-  font-size: 0.7rem; font-weight: 700; line-height: 1.2;
-}
-.ev-edition__note { flex: 1 1 22rem; color: var(--white); font-size: 1rem; line-height: 1.45; }
-
 /* ── speakers ── */
 .ev-cos {
   padding: 1.8rem 0 2rem; margin-bottom: 2.4rem;
